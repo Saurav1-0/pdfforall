@@ -1,6 +1,3 @@
-
-500;600;700;800&display=swap');
-
 :root {
   --bg-page: #F6F8FD;
   --bg-card: #FFFFFF;
@@ -14,6 +11,7 @@
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius-lg: 24px;
+  --radius-card: 24px;
   --radius-pill: 9999px;
   --shadow-sm: 0 2px 6px rgba(124, 58, 237, 0.04);
   --shadow-card: 0 12px 30px -8px rgba(99, 102, 241, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.03);
@@ -179,7 +177,8 @@ header {
   margin-bottom: 1.2rem;
 }
 .btn-browse {
-  background: var(--primary-gradient);
+  background-color: #7C3AED;
+  background-image: linear-gradient(135deg, #7C3AED 0%, #6366F1 100%);
   color: #FFFFFF;
   border: none;
   font-weight: 600;
@@ -240,7 +239,8 @@ select:focus, input:focus {
 /* Action & Download Buttons */
 .btn-action {
   width: 100%;
-  background: var(--primary-gradient);
+  background-color: #7C3AED;
+  background-image: linear-gradient(135deg, #7C3AED 0%, #6366F1 100%);
   color: #FFFFFF;
   border: none;
   padding: 0.95rem 1.6rem;
@@ -263,7 +263,8 @@ select:focus, input:focus {
 }
 .btn-download {
   display: inline-block;
-  background: linear-gradient(135deg, #059669 0%, #10B981 100%);
+  background-color: #059669;
+  background-image: linear-gradient(135deg, #059669 0%, #10B981 100%);
   color: #FFFFFF;
   font-weight: 700;
   font-size: 1rem;
@@ -271,9 +272,14 @@ select:focus, input:focus {
   border-radius: var(--radius-pill);
   text-decoration: none;
   text-align: center;
+  border: none;
+  cursor: pointer;
   box-shadow: 0 6px 18px rgba(5, 150, 105, 0.28);
   transition: all 0.2s;
 }
+.btn-download:hover,
+.btn-download:visited,
+.btn-download:focus { color: #FFFFFF; }
 .btn-download:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(5, 150, 105, 0.38);

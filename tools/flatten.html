@@ -25,6 +25,7 @@
   <meta name="twitter:image" content="https://www.pdfforall.in/social-preview.png">
 
 <link rel="stylesheet" href="../css/tool.css">
+  <script src="../js/filename.js"></script>
   <link rel="icon" href="../favicon.png" type="image/png">
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
   <!-- Vercel Web Analytics -->
@@ -162,6 +163,7 @@ document.getElementById('flattenBtn').addEventListener('click',async()=>{
     const bytes=await doc.save(opts);
     const blob=new Blob([bytes],{type:'application/pdf'});
     downloadBtn.href=URL.createObjectURL(blob);
+    pfaSetDownload(downloadBtn, pfaOutName(pdfFile.name, 'flatten', 'pdf'));
     const saving=Math.round((1-bytes.length/pdfFile.size)*100);
     document.getElementById('resultInfo').textContent=`${doc.getPageCount()} pages flattened${saving>0?' · '+saving+'% smaller':''}`;
     setProgress(100,'Done!');

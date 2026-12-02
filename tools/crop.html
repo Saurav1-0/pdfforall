@@ -23,6 +23,7 @@
   <meta name="twitter:image" content="https://www.pdfforall.in/social-preview.png">
 
 <link rel="stylesheet" href="../css/tool.css">
+  <script src="../js/filename.js"></script>
   <link rel="icon" href="../favicon.png" type="image/png">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
@@ -482,7 +483,7 @@
       const blob = new Blob([output], { type: 'application/pdf' });
       currentObjectUrl = URL.createObjectURL(blob);
       downloadBtn.href = currentObjectUrl;
-      downloadBtn.download = `${sourceFile.name.replace(/\.pdf$/i, '')}_cropped.pdf`;
+      pfaSetDownload(downloadBtn, pfaOutName(sourceFile.name, 'crop', 'pdf'));
       $('resultInfo').textContent = `${selected.length} page${selected.length === 1 ? '' : 's'} cropped. Pages without a selection were left unchanged.`;
       setProgress(100, 'Done!');
       setTimeout(() => {

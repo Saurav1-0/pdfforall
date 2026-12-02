@@ -25,6 +25,7 @@
   <meta name="twitter:image" content="https://www.pdfforall.in/social-preview.png">
 
 <link rel="stylesheet" href="../css/tool.css">
+  <script src="../js/filename.js"></script>
   <link rel="icon" href="../favicon.png" type="image/png">
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
   <!-- Vercel Web Analytics -->
@@ -252,7 +253,7 @@ document.getElementById('convertBtn').addEventListener('click',async()=>{
     const bytes=await pdfDoc.save({useObjectStreams:true});
     const blob=new Blob([bytes],{type:'application/pdf'});
     downloadBtn.href=URL.createObjectURL(blob);
-    downloadBtn.download='images.pdf';
+    pfaSetDownload(downloadBtn, pfaOutName(images[0].file.name,'images-to-pdf','pdf'));
     document.getElementById('resultInfo').textContent=`${images.length} image${images.length!==1?'s':''} · ${(bytes.length/1048576).toFixed(2)} MB`;
     setProgress(100,'Done!');
     setTimeout(()=>{progressWrap.classList.remove('visible');resultBox.classList.add('visible');},400);

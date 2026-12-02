@@ -25,6 +25,7 @@
   <meta name="twitter:image" content="https://www.pdfforall.in/social-preview.png">
 
 <link rel="stylesheet" href="../css/tool.css">
+  <script src="../js/filename.js"></script>
   <link rel="icon" href="../favicon.png" type="image/png">
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -319,6 +320,7 @@ document.getElementById('saveBtn').addEventListener('click', async () => {
     if (downloadBtn.dataset.objectUrl) URL.revokeObjectURL(downloadBtn.dataset.objectUrl);
     const objectUrl = URL.createObjectURL(blob);
     downloadBtn.href = objectUrl;
+    pfaSetDownload(downloadBtn, pfaOutName(pdfFile.name, 'reorder', 'pdf'));
     downloadBtn.dataset.objectUrl = objectUrl;
     document.getElementById('resultInfo').textContent =
       pdfFile.name + ' · ' + pageOrder.length + ' pages saved in the displayed order.';

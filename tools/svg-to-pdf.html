@@ -25,6 +25,7 @@
   <meta name="twitter:image" content="https://www.pdfforall.in/social-preview.png">
 
 <link rel="stylesheet" href="../css/tool.css">
+  <script src="../js/filename.js"></script>
   <link rel="icon" href="../favicon.png" type="image/png">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <!-- Vercel Web Analytics -->
@@ -195,9 +196,9 @@ document.getElementById('convertBtn').addEventListener('click',async()=>{
     const ox=(pgW-iw)/2,oy=(pgH-ih)/2;
     pdf.addImage(imgData,'PNG',ox,oy,iw,ih);
     setProgress(95,'Saving…');
-    const fname=(document.getElementById('filename').value||'vector')+'.pdf';
+    const fname=(document.getElementById('filename').value||'vector').replace(/\.pdf$/i,'')+'.pdf';
     const pdfBlob=pdf.output('blob');
-    downloadBtn.href=URL.createObjectURL(pdfBlob);downloadBtn.download=fname;downloadBtn.textContent='⬇️ Download '+fname;
+    downloadBtn.href=URL.createObjectURL(pdfBlob);pfaSetDownload(downloadBtn,pfaOutName(fname,'svg-to-pdf','pdf'));
     setProgress(100,'Done!');
     setTimeout(()=>{progressWrap.classList.remove('visible');resultBox.classList.add('visible');},400);
   }catch(e){showError('Error: '+e.message);progressWrap.classList.remove('visible');}

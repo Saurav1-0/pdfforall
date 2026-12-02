@@ -25,6 +25,7 @@
   <meta name="twitter:image" content="https://www.pdfforall.in/social-preview.png">
 
 <link rel="stylesheet" href="../css/tool.css">
+  <script src="../js/filename.js"></script>
   <link rel="icon" href="../favicon.png" type="image/png">
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -303,7 +304,7 @@ document.getElementById('applyBtn').addEventListener('click',async()=>{
     const bytes=await doc.save();
     const blob=new Blob([bytes],{type:'application/pdf'});
     document.getElementById('downloadBtn').href=URL.createObjectURL(blob);
-    document.getElementById('downloadBtn').download=pdfFile.name.replace(/\\.pdf$/i,'')+'_signed.pdf';
+    pfaSetDownload(document.getElementById('downloadBtn'), pfaOutName(pdfFile.name,'sign','pdf'));
     document.getElementById('progressFill').style.width='100%';
     setTimeout(()=>{document.getElementById('progressWrap').classList.remove('visible');document.getElementById('resultBox').classList.add('visible');},400);
   }catch(e){document.getElementById('errorBox').textContent='Error: '+e.message;document.getElementById('errorBox').classList.add('visible');document.getElementById('progressWrap').classList.remove('visible');}

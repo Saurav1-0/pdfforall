@@ -23,6 +23,7 @@
   <meta name="twitter:image" content="https://www.pdfforall.in/social-preview.png">
 
 <link rel="stylesheet" href="../css/tool.css">
+  <script src="../js/filename.js"></script>
   <link rel="icon" href="../favicon.png" type="image/png">
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
   <!-- Vercel Web Analytics -->
@@ -230,6 +231,7 @@ mergeBtn.addEventListener('click', async () => {
     const blob = new Blob([bytes], { type: 'application/pdf' });
     const url = URL.createObjectURL(blob);
     downloadBtn.href = url;
+    pfaSetDownload(downloadBtn, pfaOutName(files[0].file.name, 'merge', 'pdf'));
     resultInfo.textContent = `${merged.getPageCount()} total pages · ${formatSize(bytes.length)}`;
     setTimeout(() => { progressWrap.classList.remove('visible'); resultBox.classList.add('visible'); }, 400);
   } catch(e) {

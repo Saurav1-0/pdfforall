@@ -23,6 +23,7 @@
   <meta name="twitter:image" content="https://www.pdfforall.in/social-preview.png">
 
 <link rel="stylesheet" href="../css/tool.css">
+  <script src="../js/filename.js"></script>
   <link rel="icon" href="../favicon.png" type="image/png">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -262,12 +263,13 @@ document.getElementById('convertBtn').addEventListener('click',async()=>{
     // convert to blob
     const res=await fetch(dataURL);
     const blob=await res.blob();
-    convertedBlobs.push({blob,name:`page-${pages[pi]}.${ext}`});
+    const outName=pfaOutName(pdfFile.name,'pdf-to-images',ext,'page-'+pages[pi]);
+    convertedBlobs.push({blob,name:outName});
     // show card
     const card=document.createElement('div');card.className='img-result-card';
     const img=document.createElement('img');img.src=dataURL;img.alt=`Page ${pages[pi]}`;
     const url=URL.createObjectURL(blob);
-    const a=document.createElement('a');a.href=url;a.download=`page-${pages[pi]}.${ext}`;a.textContent=`⬇ Page ${pages[pi]}`;
+    const a=document.createElement('a');a.href=url;a.download=outName;a.textContent=`⬇ Page ${pages[pi]}`;
     card.appendChild(img);card.appendChild(a);grid.appendChild(card);
   }
   setProgress(100,'Done!');
@@ -292,7 +294,7 @@ async function downloadImagesAsZip(items,filename,button){
 // The page checkboxes above are the single source of selection. Only pages
 // selected for conversion are rendered, so this button downloads that exact set.
 document.getElementById('downloadSelectedBtn').addEventListener('click',()=>
-  downloadImagesAsZip(convertedBlobs,'selected-pdf-pages.zip',document.getElementById('downloadSelectedBtn'))
+  downloadImagesAsZip(convertedBlobs,pfaOutName(pdfFile.name,'pdf-to-images','zip'),document.getElementById('downloadSelectedBtn'))
 );
 
 function setProgress(pct,txt){progressFill.style.width=pct+'%';progressText.textContent=txt;}

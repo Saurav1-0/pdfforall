@@ -23,6 +23,7 @@
   <meta name="twitter:image" content="https://www.pdfforall.in/social-preview.png">
 
 <link rel="stylesheet" href="../css/tool.css">
+  <script src="../js/filename.js"></script>
   <link rel="icon" href="../favicon.png" type="image/png">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
@@ -168,6 +169,7 @@ document.getElementById('convertBtn').addEventListener('click',async()=>{
     const bytes=await newDoc.save({useObjectStreams:true});
     const blob=new Blob([bytes],{type:'application/pdf'});
     downloadBtn.href=URL.createObjectURL(blob);
+    pfaSetDownload(downloadBtn, pfaOutName(pdfFile.name, 'grayscale', 'pdf'));
     const saving=Math.round((1-bytes.length/pdfFile.size)*100);
     document.getElementById('resultInfo').textContent=`${n} pages converted${saving>0?' · '+saving+'% smaller':''}`;
     setProgress(100,'Done!');

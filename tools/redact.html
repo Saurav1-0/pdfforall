@@ -25,6 +25,7 @@
   <meta name="twitter:image" content="https://www.pdfforall.in/social-preview.png">
 
 <link rel="stylesheet" href="../css/tool.css">
+  <script src="../js/filename.js"></script>
   <link rel="icon" href="../favicon.png" type="image/png">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
@@ -165,8 +166,7 @@ function clearDownload() {
   downloadBtn.removeAttribute('href');
 }
 function safeFilename(name) {
-  const base = name.replace(/\.pdf$/i, '').replace(/[\\/:*?"<>|\u0000-\u001F]/g, '_').trim() || 'document';
-  return `${base}_redacted.pdf`;
+  return pfaOutName(name, 'redact', 'pdf');
 }
 function formatBytes(bytes) {
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
@@ -358,9 +358,7 @@ burnBtn.addEventListener('click', async () => {
   }
 
   const confirmed = window.confirm(
-    'Create a permanently redacted PDF?
-
-For privacy, every page will be flattened into an image. Text will no longer be searchable/selectable, and links, forms, bookmarks and metadata will be removed. Continue only after checking every marked area.'
+    'Create a permanently redacted PDF?\n\nFor privacy, every page will be flattened into an image. Text will no longer be searchable/selectable, and links, forms, bookmarks and metadata will be removed. Continue only after checking every marked area.'
   );
   if (!confirmed) return;
 

@@ -25,6 +25,7 @@
   <meta name="twitter:image" content="https://www.pdfforall.in/social-preview.png">
 
 <link rel="stylesheet" href="../css/tool.css">
+  <script src="../js/filename.js"></script>
   <link rel="icon" href="../favicon.png" type="image/png">
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -245,8 +246,7 @@ document.getElementById('splitBtn').addEventListener('click', async () => {
       setProgress(95, 'Creating ZIP…');
       const zipBlob = await zip.generateAsync({type:'blob'});
       downloadBtn.href = URL.createObjectURL(zipBlob);
-      downloadBtn.download = 'split-pages.zip';
-      downloadBtn.textContent = '⬇️ Download split-pages.zip';
+      pfaSetDownload(downloadBtn, pfaOutName(pdfFile.name, 'split', 'zip'));
       document.getElementById('resultInfo').textContent = `${groups.length} separate PDFs packaged in ZIP`;
     } else {
       const zip = new JSZip();
@@ -269,8 +269,7 @@ document.getElementById('splitBtn').addEventListener('click', async () => {
       setProgress(95,'Creating ZIP…');
       const zipBlob = await zip.generateAsync({type:'blob'});
       downloadBtn.href=URL.createObjectURL(zipBlob);
-      downloadBtn.download='split-pdf.zip';
-      downloadBtn.textContent='⬇️ Download split-pdf.zip';
+      pfaSetDownload(downloadBtn, pfaOutName(pdfFile.name, 'split', 'zip'));
       document.getElementById('resultInfo').textContent=`${chunks.length} files packaged in ZIP`;
     }
     setProgress(100,'Done!');

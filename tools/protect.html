@@ -25,6 +25,7 @@
   <meta name="twitter:image" content="https://www.pdfforall.in/social-preview.png">
 
 <link rel="stylesheet" href="../css/tool.css">
+  <script src="../js/filename.js"></script>
   <link rel="icon" href="../favicon.png" type="image/png">
   <!-- pdfstudio uses qpdf compiled to WebAssembly for real PDF encryption. -->
   <!-- Vercel Web Analytics -->
@@ -289,8 +290,7 @@ async function getToolkit() {
 }
 
 function safeOutputName(name) {
-  const base = name.replace(/\.pdf$/i, '').replace(/[\\/:*?"<>|\u0000-\u001F]/g, '_').trim() || 'document';
-  return `${base}_protected.pdf`;
+  return pfaOutName(name, 'protect', 'pdf');
 }
 
 $('protectBtn').addEventListener('click', async () => {

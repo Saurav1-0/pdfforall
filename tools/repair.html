@@ -25,6 +25,7 @@
   <meta name="twitter:image" content="https://www.pdfforall.in/social-preview.png">
 
 <link rel="stylesheet" href="../css/tool.css">
+  <script src="../js/filename.js"></script>
   <link rel="icon" href="../favicon.png" type="image/png">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
@@ -296,7 +297,7 @@
       if (activeUrl) URL.revokeObjectURL(activeUrl);
       activeUrl = URL.createObjectURL(blob);
       downloadBtn.href = activeUrl;
-      downloadBtn.download = (pdfFile.name.replace(/\.pdf$/i, '') || 'document') + '-repaired.pdf';
+      pfaSetDownload(downloadBtn, pfaOutName(pdfFile.name, 'repair', 'pdf'));
 
       const skippedText = skipped.length
         ? ` ${skipped.length} page(s) could not be recovered: ${skipped.join(', ')}.`

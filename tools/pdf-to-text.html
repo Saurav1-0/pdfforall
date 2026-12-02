@@ -25,6 +25,7 @@
   <meta name="twitter:image" content="https://www.pdfforall.in/social-preview.png">
 
 <link rel="stylesheet" href="../css/tool.css">
+  <script src="../js/filename.js"></script>
   <link rel="icon" href="../favicon.png" type="image/png">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
@@ -275,7 +276,7 @@ document.getElementById('copyBtn').addEventListener('click',async()=>{
 
 document.getElementById('downloadTxtBtn').addEventListener('click',()=>{
   const blob=new Blob([textArea.value],{type:'text/plain'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(pdfFile?.name||'document').replace('.pdf','')+'.txt';a.click();
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=pfaOutName(pdfFile?.name,'pdf-to-text','txt');a.click();
 });
 
 function setProgress(pct,txt){progressFill.style.width=pct+'%';progressText.textContent=txt;}

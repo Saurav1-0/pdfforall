@@ -25,6 +25,7 @@
   <meta name="twitter:image" content="https://www.pdfforall.in/social-preview.png">
 
 <link rel="stylesheet" href="../css/tool.css">
+  <script src="../js/filename.js"></script>
   <link rel="icon" href="../favicon.png" type="image/png">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
@@ -282,8 +283,7 @@
     }).filter(Boolean);
 
     return paragraphs.length
-      ? paragraphs.map(line => `<p>${escapeHtml(line)}</p>`).join('
-')
+      ? paragraphs.map(line => `<p>${escapeHtml(line)}</p>`).join('\n')
       : '';
   }
 
@@ -294,13 +294,9 @@
     }
 
     return normalized
-      .split(/
-\s*
-/)
-      .map(paragraph => `<p>${escapeHtml(paragraph).replace(/
-/g, '<br>')}</p>`)
-      .join('
-');
+      .split(/\n\s*\n/)
+      .map(paragraph => `<p>${escapeHtml(paragraph).replace(/\n/g, '<br>')}</p>`)
+      .join('\n');
   }
 
   async function destroyCurrentPdf() {
@@ -573,9 +569,49 @@ ${css}
 </head>
 <body>
 <h1>${escapeHtml(title)}</h1>
-${pageSections.join('
-')}
+${pageSections.join('\n')}
+</body>
+</html>`;
 
+      setProgress(96, 'Preparing downloadable HTML…');
+      const blob = new Blob([standaloneHtml], { type: 'text/html;charset=utf-8' });
+
+      if (activeUrl) URL.revokeObjectURL(activeUrl);
+      activeUrl = URL.createObjectURL(blob);
+      downloadBtn.href = activeUrl;
+      pfaSetDownload(downloadBtn, pfaOutName(sourceFile.name, 'pdf-to-html', 'html'));
+
+      let summary = `${selectedPages.length} page(s) converted.`;
+      if (ocrPages) summary += ` OCR was applied to ${ocrPages} page(s).`;
+      if (pagesWithoutText) summary += ` ${pagesWithoutText} page(s) had no readable text.`;
+      summary += ` Output: ${(blob.size / 1024).toFixed(1)} KB.`;
+      $('resultInfo').textContent = summary;
+
+      setProgress(100, 'Conversion complete!');
+      setTimeout(() => {
+        progressWrap.classList.remove('visible');
+        resultBox.classList.add('visible');
+      }, 350);
+    } catch (error) {
+      showError('Conversion failed: ' + (error.message || String(error)));
+      progressWrap.classList.remove('visible');
+    } finally {
+      if (ocrWorker) {
+        try { await ocrWorker.terminate(); } catch (error) {
+          console.warn('PDFforAll: OCR worker cleanup warning', error);
+        }
+      }
+      busy = false;
+      convertBtn.disabled = false;
+      convertBtn.textContent = '🌐 Convert to HTML';
+    }
+  });
+
+  window.addEventListener('beforeunload', () => {
+    if (activeUrl) URL.revokeObjectURL(activeUrl);
+  });
+})();
+</script>
 <script id="pdfforall-upgrade-script">
 (function(){
   const toolList = [{"name": "Compare PDFs", "url": "compare.html", "icon": "⚖️"}, {"name": "Compress PDF", "url": "compress.html", "icon": "🗜️"}, {"name": "Crop PDF", "url": "crop.html", "icon": "✂️"}, {"name": "Extract Pages", "url": "extract-pages.html", "icon": "📤"}, {"name": "Flatten PDF", "url": "flatten.html", "icon": "📄"}, {"name": "Grayscale PDF", "url": "grayscale.html", "icon": "⚫"}, {"name": "HTML to PDF", "url": "html-to-pdf.html", "icon": "🌐"}, {"name": "Image to PDF", "url": "images-to-pdf.html", "icon": "🖼️"}, {"name": "Merge PDF", "url": "merge.html", "icon": "🔗"}, {"name": "Page Numbers", "url": "page-numbers.html", "icon": "🔢"}, {"name": "PDF Info", "url": "pdf-info.html", "icon": "ℹ️"}, {"name": "PDF to HTML", "url": "pdf-to-html.html", "icon": "🌐"}, {"name": "PDF to Images", "url": "pdf-to-images.html", "icon": "🖼️"}, {"name": "PDF to Text", "url": "pdf-to-text.html", "icon": "📋"}, {"name": "Protect PDF", "url": "protect.html", "icon": "🔒"}, {"name": "Redact PDF", "url": "redact.html", "icon": "🖍️"}, {"name": "Remove Pages", "url": "remove-pages.html", "icon": "🗑️"}, {"name": "Reorder Pages", "url": "reorder.html", "icon": "↕️"}, {"name": "Repair PDF", "url": "repair.html", "icon": "🛠️"}, {"name": "Rotate PDF", "url": "rotate.html", "icon": "🔄"}, {"name": "Sign PDF", "url": "sign.html", "icon": "✍️"}, {"name": "Split PDF", "url": "split.html", "icon": "✂️"}, {"name": "Stamp PDF", "url": "stamp.html", "icon": "🔖"}, {"name": "SVG to PDF", "url": "svg-to-pdf.html", "icon": "🎨"}, {"name": "Text to PDF", "url": "text-to-pdf.html", "icon": "📝"}, {"name": "Unlock PDF", "url": "unlock.html", "icon": "🔓"}, {"name": "Watermark PDF", "url": "watermark.html", "icon": "💧"}];
@@ -634,47 +670,5 @@ ${pageSections.join('
 })();
 </script>
 
-</body>
-</html>`;
-
-      setProgress(96, 'Preparing downloadable HTML…');
-      const blob = new Blob([standaloneHtml], { type: 'text/html;charset=utf-8' });
-
-      if (activeUrl) URL.revokeObjectURL(activeUrl);
-      activeUrl = URL.createObjectURL(blob);
-      downloadBtn.href = activeUrl;
-      downloadBtn.download = title + '.html';
-
-      let summary = `${selectedPages.length} page(s) converted.`;
-      if (ocrPages) summary += ` OCR was applied to ${ocrPages} page(s).`;
-      if (pagesWithoutText) summary += ` ${pagesWithoutText} page(s) had no readable text.`;
-      summary += ` Output: ${(blob.size / 1024).toFixed(1)} KB.`;
-      $('resultInfo').textContent = summary;
-
-      setProgress(100, 'Conversion complete!');
-      setTimeout(() => {
-        progressWrap.classList.remove('visible');
-        resultBox.classList.add('visible');
-      }, 350);
-    } catch (error) {
-      showError('Conversion failed: ' + (error.message || String(error)));
-      progressWrap.classList.remove('visible');
-    } finally {
-      if (ocrWorker) {
-        try { await ocrWorker.terminate(); } catch (error) {
-          console.warn('PDFforAll: OCR worker cleanup warning', error);
-        }
-      }
-      busy = false;
-      convertBtn.disabled = false;
-      convertBtn.textContent = '🌐 Convert to HTML';
-    }
-  });
-
-  window.addEventListener('beforeunload', () => {
-    if (activeUrl) URL.revokeObjectURL(activeUrl);
-  });
-})();
-</script>
 </body>
 </html>

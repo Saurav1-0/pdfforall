@@ -25,6 +25,7 @@
   <meta name="twitter:image" content="https://www.pdfforall.in/social-preview.png">
 
 <link rel="stylesheet" href="../css/tool.css">
+  <script src="../js/filename.js"></script>
   <link rel="icon" href="../favicon.png" type="image/png">
   <!-- qpdf WebAssembly is loaded on demand from pdfstudio. No PDF is uploaded. -->
   <!-- Vercel Web Analytics -->
@@ -156,8 +157,7 @@ function formatBytes(bytes) {
 }
 
 function safeOutputName(name) {
-  const base = name.replace(/\.pdf$/i, '').replace(/[\\/:*?"<>|\u0000-\u001F]/g, '_').trim() || 'document';
-  return `${base}_unlocked.pdf`;
+  return pfaOutName(name, 'unlock', 'pdf');
 }
 
 function clearDownload() {
